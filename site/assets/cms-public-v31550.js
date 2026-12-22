@@ -111,7 +111,7 @@
     return el;
   }
 
-  function applyDetailSeo(slug,pageName){
+  function applyDetailSeo(slug,pageName,article=null){
     const isMenopausePage=(slug==='menopause'||String(pageName||'').includes('갱년기'));
     const menopauseSeo=DETAIL_SEO.menopause||{};
     const seo=isMenopausePage?menopauseSeo:(DETAIL_SEO[slug]||{});
@@ -156,7 +156,7 @@
         'name':seo.title||document.title,
         'description':seo.description||'',
         'inLanguage':'ko-KR',
-        'dateModified':(slug==='damjeok'||slug==='bopye'||slug==='pain'||isMenopausePage)?'2026-09-17':undefined,
+        'dateModified':(slug==='damjeok'||isMenopausePage)?'2026-12-21':(slug==='bopye'||slug==='pain')?'2026-09-17':undefined,
         'author':(slug==='damjeok'||slug==='bopye'||slug==='pain'||isMenopausePage)?{'@type':'Person','name':'차민재','jobTitle':'한의사','url':'https://jshhani.com/doctor.html','worksFor':{'@id':'https://jshhani.com/#clinic'}}:undefined,
         'about':{'@type':'MedicalClinic','@id':'https://jshhani.com/#clinic'}
       },
@@ -169,31 +169,16 @@
       }
     ];
 
-    if(slug==='damjeok'){
-      graph[0].citation=[
-        'https://theromefoundation.org/rome-iv/rome-iv-criteria/',
-        'https://pubmed.ncbi.nlm.nih.gov/31917913/',
-        'https://pubmed.ncbi.nlm.nih.gov/28631728/',
-        'https://nikom.or.kr/nckm/module/practiceGuide/view.do?guide_idx=192&menu_idx=14',
-        'https://www.cochrane.org/evidence/CD008487_acupuncture-treating-functional-dyspepsia',
-        'https://pubmed.ncbi.nlm.nih.gov/34851546/'
-      ];
-      graph.push({
-        '@type':'FAQPage',
-        '@id':canonical+'#faq',
-        'mainEntity':[
-          {'@type':'Question','name':"담적병은 위내시경에서 확인되나요?",'acceptedAnswer':{'@type':'Answer','text':"담적병 자체가 위내시경에서 보이는 현대의학의 표준 진단명은 아닙니다. 위내시경은 위염, 궤양, 종양 등 구조적인 이상을 확인하는 검사이고, 검사에서 큰 이상이 없어도 기능성소화불량 같은 증상은 지속될 수 있습니다."}},
-          {'@type':'Question','name':"담적병과 기능성소화불량은 같은 병인가요?",'acceptedAnswer':{'@type':'Answer','text':"같은 진단명은 아닙니다. 담적병은 한의학적 임상 개념이고, 기능성소화불량은 현대의학에서 사용하는 진단 범주입니다. 다만 식후 포만감, 조기 포만감, 명치 통증·작열감 등 증상 영역이 겹칠 수 있습니다."}},
-          {'@type':'Question','name':"위내시경이 정상인데 왜 계속 더부룩한가요?",'acceptedAnswer':{'@type':'Answer','text':"구조적인 이상이 없더라도 만성 상부위장관 증상이 지속될 수 있으며, 이런 경우 기능성소화불량 범주에서 평가될 수 있습니다. 증상 기간과 양상, 헬리코박터 검사 이력, 복용 약과 다른 질환을 함께 확인해야 합니다."}},
-          {'@type':'Question','name':"담적 치료는 얼마나 걸리나요?",'acceptedAnswer':{'@type':'Answer','text':"정해진 기간은 없습니다. 증상이 얼마나 오래됐는지, 식사·수면·배변 패턴, 동반 질환과 복용 약에 따라 달라지므로 초기 반응을 보면서 치료 계획을 조정합니다."}},
-          {'@type':'Question','name':"담적에 피해야 할 음식이 따로 있나요?",'acceptedAnswer':{'@type':'Answer','text':"모든 사람에게 동일한 금지 음식이 있는 것은 아닙니다. 과식·야식·음주·카페인처럼 흔한 유발요인을 확인하고, 실제로 본인 증상을 반복시키는 음식을 찾는 것이 중요합니다."}},
-          {'@type':'Question','name':"소화불량과 두통·어지럼이 같이 있으면 담적인가요?",'acceptedAnswer':{'@type':'Answer','text':"두통과 어지럼은 원인이 다양하므로 소화기 증상과 함께 있다고 해서 담적으로 단정할 수 없습니다. 지속되거나 신경학적 증상이 동반되면 해당 원인의 평가가 우선입니다."}},
-          {'@type':'Question','name':"헬리코박터 파일로리 검사도 필요한가요?",'acceptedAnswer':{'@type':'Answer','text':"소화불량 진료에서 헬리코박터 파일로리 검사는 중요한 평가 항목 중 하나입니다. 검사 필요성과 치료 여부는 연령, 내시경 이력, 증상과 위험요인을 고려해 결정합니다."}},
-          {'@type':'Question','name':"어떤 증상은 한의원보다 검사를 먼저 받아야 하나요?",'acceptedAnswer':{'@type':'Answer','text':"원인 없는 체중 감소, 반복되는 구토, 흑색변·혈변, 진행하는 삼킴곤란, 심한 빈혈이나 쇠약, 심한 통증·황달 등이 있다면 의학적 평가를 먼저 받는 것이 안전합니다."}}
-        ]
-      });
+    if(isMenopausePage) graph[0].citation=["https://nikom.or.kr/nckm/module/practiceGuide/view.do?guide_idx=656&menu_idx=14","https://www.nice.org.uk/guidance/ng23","https://doi.org/10.3389/fpubh.2017.00258","https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/","https://www.nhs.uk/symptoms/post-menopausal-bleeding/","https://www.nhs.uk/symptoms/heart-palpitations/"];
+    if(slug==='damjeok' && article){
+      const refs=Array.from(article.querySelectorAll('.jm-source a[href^="https:"]'),a=>a.href);
+      if(refs.length)graph[0].citation=refs;
+      const mainEntity=Array.from(article.querySelectorAll('#jd-faq details'),row=>({
+        '@type':'Question',name:row.querySelector('summary')?.textContent?.trim(),
+        acceptedAnswer:{'@type':'Answer',text:row.querySelector('p')?.textContent?.trim()}
+      })).filter(entry=>entry.name && entry.acceptedAnswer.text);
+      if(mainEntity.length)graph.push({'@type':'FAQPage','@id':canonical+'#faq','mainEntity':mainEntity});
     }
-
 
     if(slug==='bopye'){
       graph[0].citation=[
@@ -381,6 +366,7 @@
     if(!root)return;
 
     const slug=detailSlug();
+    if(slug==='menopause'||slug==='damjeok')bookingHeader();
     const staticFallback=root.innerHTML;
     const hasStaticFallback=root.hasAttribute('data-static-prerender');
 
@@ -443,7 +429,10 @@
         pinnedTitle='보폐고엔오 호흡기 진료';
       }
 
-      if(slug==='damjeok' && damjeokTemplate && !isDamjeokMainTemplate(pinned?.content_html)){
+      const previousDigest=slug==='damjeok' && pinnedBody.includes('data-digest-revision="20261219"')
+        && damjeokTemplate.includes('data-digest-revision="20261221"')
+        && pinnedBody.split('<style')[0].replace(/<[^>]*>/g,'').replace(/\s+/g,'')==="담적·소화기진료검사는괜찮다는데,왜먹을때마다속이불편할까요?조금만먹어도배가부르고명치가답답해외식약속을잡기전부터걱정되시나요?제세현한의원은어떤식사뒤에얼마나오래불편한지부터여쭙습니다.편안하게한끼를드실수있도록기존검사결과를살피고치료와식사계획을함께정합니다.네이버예약하기내증상확인하기증상별안내초진과정담적과치료자주묻는질문식사와소화식사전후,언제가장불편하신가요?검사에서뚜렷한이상을찾지못해도불편은계속될수있습니다.‘내가예민해서그런가’하고혼자넘기셨다면,가장최근에불편했던식사를떠올려보세요.몇숟갈못먹었는데금세배가불러평소먹던양도다못먹어요.먹다가속이메스꺼워수저를놓을때가있어요.식사를마친뒤에도점심때먹은것이저녁까지얹혀있는것같아요.윗배가빵빵해지고트림이자꾸나와요.명치가답답할때공복이거나밥을먹고나면명치가쓰려요.속이아플까봐먹는음식이점점줄어요.진료에서어떤점을말씀하시면좋을지보여드리는예시입니다.증상만으로원인을판단하기는어렵습니다.먼저확인해야할증상이있습니다갑자기배가심하게아프거나,피를토하거나,검고끈적한변을보면즉시119에연락하거나응급실로가세요.음식을삼키기점점어렵거나구토가반복될때,특별한이유없이체중이줄거나눈과피부가노랗게변할때는신속히내과진료를받으세요.네이버예약하기초진과정보기처음오시는분께식사와증상을함께살펴봅니다.“점심을먹고두시간쯤지나면명치가답답해져요.”이렇게한장면부터말씀해주셔도좋습니다.방문일정을정합니다네이버예약에서방문하실날짜와시간을선택해주세요.증상이시작된때를떠올려보시고,최근위내시경결과지와복용중인약목록이있다면함께가져오세요.언제불편한지듣고진찰합니다식사량과속도,통증의위치,배변과수면,체중변화를여쭙습니다.원장이진찰하고기존검사결과를살펴추가검사가필요한지설명합니다.식사가어떻게달라졌는지살핍니다치료방법과실천할식습관한가지를정합니다.다음진료에서식후불편이지속된시간,편하게드신양을함께확인하고계획을조정합니다.네이버예약하기자주묻는질문담적과기능성소화불량‘담적’은어떤뜻인가요?한의학에서는더부룩함이나명치답답함처럼반복되는소화불편을설명할때‘담적’이라는표현을쓰기도합니다.이말만으로위벽에특정물질이쌓였거나위에병변이있다고판단할수는없습니다.검사로증상을설명할뚜렷한이상을찾기어렵고식후포만감,이른포만감,명치통증이나쓰림이이어진다면기능성소화불량을고려할수있습니다.증상에따라역류질환이나위궤양등도구분해야합니다.더편안한식사를위해무엇부터해볼까요?식사조절어떤음식과식사량에서불편이커지는지기록해보세요.음식종류를한꺼번에제한하기보다,나에게부담이되는양이나식사시간을찾아조정합니다.한약속이불편한때와동반증상,복용중인약과기존질환을확인해처방이적절한지,주의할점은무엇인지설명합니다.침치료주된증상과진찰소견을바탕으로침치료를고려할수있습니다.치료후불편의정도와일상변화를살펴지속여부를함께정합니다.진료전궁금한점자주묻는질문위내시경이정상인데왜계속더부룩한가요?내시경에서뚜렷한이상이없어도식후불편이반복될수있습니다.기능성소화불량을비롯해여러원인이있어증상이시작된시점과식사양상,복용약,이전검사결과를함께확인합니다.담적병은위내시경에서확인되나요?내시경으로는위염이나궤양등눈으로볼수있는이상을확인합니다.한의학에서말하는담적자체를내시경으로확인할수는없습니다.담적병과기능성소화불량은같은병인가요?두용어는진료에서사용하는기준이다릅니다.담적은한의학적관점에서소화불편을설명하는말입니다.기능성소화불량은증상의양상과지속기간,필요한검사결과를바탕으로판단합니다.담적치료는얼마나걸리나요?증상이지속된기간과식사량,수면,복용약에따라달라집니다.처음부터기간을정해두지않고,식후불편이줄었는지와일상에어떤변화가있었는지를살펴다음계획을정합니다.담적에피해야할음식이따로있나요?불편을일으키는음식과식사량은사람마다다릅니다.며칠간식사시간과양,증상을메모해가져오시면어떤경우에더불편한지함께살펴볼수있습니다.소화불량과두통·어지럼이같이있으면담적인가요?여러증상이함께생겼다는이유만으로담적이라고판단할수없습니다.두통과어지럼이시작된시점과양상을따로살펴필요한진료를안내합니다.헬리코박터파일로리검사도필요한가요?연령,증상,이전검사와치료이력등을고려해야합니다.소화기내과와검사필요성을상의할수있습니다.어떤경우에검사를먼저받아야하나요?갑자기심한복통이생기거나피를토하거나검고끈적한변을보면즉시119에연락하거나응급실로가세요.음식삼키기어려움,반복되는구토,이유없는체중감소,황달이있다면신속히내과진료를받으세요.제세현한의원차민재한의사의료진소개진료안내에참고한자료국가한의임상정보포털·기능성소화불량한의표준임상진료지침미국국립당뇨병·소화기·신장질환연구소·소화불량의증상과원인영국NHS·복통으로응급진료가필요한경우미국·캐나다소화기학회·소화불량진료지침소화기관련글검사에서이상이없는데도속이더부룩한이유는무엇일까요?최근가장불편했던식사부터들려주세요.담적·소화기진료전화문의·043-221-1275네이버예약하기진료시간·오시는길";
+      if(slug==='damjeok' && damjeokTemplate && (!isDamjeokMainTemplate(pinned?.content_html) || previousDigest || (damjeokTemplate.includes('data-digest-revision') && !pinnedBody.includes('data-digest-revision') && pinnedBody.includes('dj-hero')))){
         pinnedBody=damjeokTemplate;
         pinnedTitle='담적병·소화기 진료';
       }
@@ -453,7 +442,7 @@
         pinnedTitle='통증클리닉';
       }
 
-      if(isMenopausePage && menopauseTemplate && !isMenopauseMainTemplate(pinned?.content_html)){
+      if(isMenopausePage && menopauseTemplate && (!isMenopauseMainTemplate(pinned?.content_html) || (menopauseTemplate.includes('data-meno-revision') && !pinnedBody.includes('data-meno-revision') && pinnedBody.includes('mp-hero')))){
         pinnedBody=menopauseTemplate;
         pinnedTitle='갱년기장애';
       }
@@ -484,7 +473,7 @@
           .slice(0,105);
       };
 
-      applyDetailSeo(slug,p.name);
+      applyDetailSeo(slug,p.name,pinnedText);
 
       root.innerHTML=`
         <section class="page-head">
@@ -578,6 +567,7 @@
             <a href="tel:0432211275">전화 예약하기</a>
           </div>
         </section>`;
+      if(isMenopausePage||slug==='damjeok') detailBooking(root);
     }catch(e){
       console.error(e);
       if(hasStaticFallback){
@@ -1387,7 +1377,8 @@
         rows=await get('cms_settings?select=value&key=eq.home_media&limit=1');
       }
 
-      const media=rows?.[0]?.value || {};
+      const media={...(rows?.[0]?.value || {})};
+      if(document.body.classList.contains("jsh-home")){ delete media.hero2; delete media.hero3; }
 
       // LCP strategy:
       // hero 1 starts immediately and receives high fetch priority.
@@ -1544,7 +1535,147 @@
     window.__jshBrandArtifactObserver=observer;
   }
 
+// Keep one booking destination. Do not send clinic page paths as referrers.
+const bookingUrl="https://m.booking.naver.com/booking/13/bizes/1053335";
+function setBookingButton(link,heading=false) {
+  if(!link)return;
+  link.href=bookingUrl;
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.title='네이버 예약 페이지 열기 (새 창)';
+  link.textContent=heading?'네이버 예약':'네이버 예약하기';
+  link.removeAttribute('aria-label');
+}
+function bookingHeader() {
+  setBookingButton(document.querySelector('.header-actions a.header-btn.primary'),true);
+}
+// Also handle a previously pasted representative article without replacing CMS edits.
+function detailBooking(root) {
+  bookingHeader();
+  const body=root.querySelector('#jsh-meno,#jsh-digest');
+  if(body){
+    if(body.id==='jsh-digest' && body.querySelector('h1#jd-title')){
+      for(const extra of root.querySelectorAll(':scope > .page-head,:scope > .cta,:scope > .featured > .container > .featured-meta'))extra.remove();
+      body.closest('.featured-article')?.querySelector(':scope > h2')?.remove();
+    }
+    for(const link of body.querySelectorAll('.jm-main[href^="tel:"]')){
+      if(/예약|문의/.test(link.textContent))setBookingButton(link);
+    }
+    const plan=body.querySelector('.jm-steps li:first-child p');
+    if(plan && plan.textContent.startsWith('전화로')){
+      plan.textContent=plan.textContent.replace(/^전화로 방문 일정을 정해 주세요[.]/,'네이버 예약에서 방문하실 날짜와 시간을 선택해 주세요.').replace(/^전화로 진료 일정을 정하고, /,'네이버 예약에서 방문하실 날짜와 시간을 선택해 주세요. ');
+    }
+    const line=body.querySelector('.jm-last p');
+    if(line && !line.querySelector('a') && line.textContent.endsWith('043-221-1275')){
+      const number=document.createElement('a');
+      number.href='tel:0432211275';
+      number.textContent='043-221-1275';
+      line.textContent=line.textContent.slice(0,-number.textContent.length);
+      line.append(number);
+    }
+  }
+  setBookingButton(root.querySelector('.cta a[href^="tel:"]'));
+}
+// Upgrade only the legacy home copy. Later edits in the CMS take priority.
+function patientHome() {
+  bookingHeader();
+  const hero = document.querySelector('#hero .slide-1 .hero-copy');
+  if (!hero) return;
+  const text = (scope,selector,expected,value)=>{
+    const el=scope.querySelector(selector);
+    if (el && expected.test(el.textContent.replace(/\s+/g,''))) el.textContent=value;
+  };
+  if(!document.getElementById('jsh-home-patient')){
+    const css=document.createElement('style');
+    css.id='jsh-home-patient';
+    css.textContent="body.jsh-home{word-break:keep-all;overflow-wrap:anywhere}\n.jsh-home #hero{height:auto;min-height:0}\n.jsh-home #hero .slide-1{position:relative;inset:auto;opacity:1;z-index:1;pointer-events:auto;will-change:auto;transform:none}\n.jsh-home #hero .hero-slide:not(.slide-1),.jsh-home #hero .slider-controls{display:none}\n.jsh-home #hero .hero-bg:after{content:\"\";position:absolute;inset:0;background:linear-gradient(90deg,#0b281f70,transparent 86%)}\n.jsh-home #hero .hero-content{min-height:clamp(32rem,45vw,42rem);padding-block:4.25rem}\n.jsh-home #hero .hero-copy{max-width:72%}\n.jsh-home #hero .eyebrow{letter-spacing:.035em;color:#e4ece4;font-size:1.02rem;font-weight:500}\n.jsh-home #hero .hero-copy h1{font:700 clamp(2rem,3.93vw,3.95rem)/1.43 'Nanum Myeongjo','Batang','Noto Serif KR',serif;letter-spacing:-.058em;white-space:pre-line;color:#fff;max-width:100%;margin:1.1rem auto 1.2rem 0}\n.jsh-home #hero .hero-copy p{font-size:clamp(1rem,1.33vw,1.2rem)!important;line-height:1.85!important;max-width:min(32em,90%);color:#f5f6f3}\n.jsh-home .hero-btn{font-size:1.01rem;min-height:3.35rem;padding:.75rem 1.48rem}\n.jsh-home .hero-btn.outline{border:1px solid #ffffffb3}\n.jsh-home .hero-btn.primary:hover{background:#e7efea}\n.jsh-home footer a[target=\"_blank\"]{color:inherit;text-decoration:underline;text-underline-offset:.22em}\n.jsh-home .header-book,.jsh-home .hero-btn.primary{white-space:nowrap}\n.jsh-home .hero-btn.outline:hover{background:#ffffff20}\n.jsh-home :is(.symptoms,.philosophy,#faq,#visit,#exams){scroll-margin-top:7.5rem}\n.jsh-home .symptoms{padding-block:clamp(3.5rem,5.5vw,5.5rem)}\n.jsh-home .symptoms .center-head{margin-bottom:2.25rem}\n.jsh-home .symptoms .eyebrow{display:none}\n.jsh-home :is(.symptoms,.philosophy) .section-title{font:700 clamp(1.9rem,3vw,2.75rem)/1.45 'Nanum Myeongjo','Batang',serif;white-space:pre-line;letter-spacing:-.05em}\n.jsh-home .symptoms .section-desc{font-size:1.05rem}\n.jsh-home .symptom-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}\n.jsh-home .symptom-card{min-height:11.6rem;box-shadow:none;border-radius:8px;padding:1.42rem 1.25rem 1.3rem}\n.jsh-home .symptom-card strong{font:600 1.2rem/1.45 'Noto Sans KR','Malgun Gothic',sans-serif;letter-spacing:-.04em;max-width:9em;white-space:pre-line}\n.jsh-home .symptom-card span{font-size:.94rem}\n.jsh-home .symptom-card small{font-size:.96rem}\n.jsh-home .philosophy .eyebrow{font-size:1rem;letter-spacing:.035em}\n.jsh-home .philosophy .philosophy-grid{grid-template-columns:1fr 1.62fr;gap:5%}\n.jsh-home .philosophy-point p{font-size:1rem;color:#edf4ee}\n.jsh-home .philosophy-points{gap:1.75rem}\n.jsh-home .philosophy-point strong{font-size:1.24rem;color:#f4e2bb}\n.jsh-home .philosophy-copy{color:#fff;font-size:1.125rem}\n.jsh-home .jsh-first-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:2rem}\n.jsh-home .jsh-first-actions .hero-btn{padding-inline:1.15rem}\n.jsh-home .jsh-doc{display:block;width:100%;margin-top:.6rem;font-size:1rem;color:#e0e9dd}\n.jsh-home .jsh-doc:hover,.jsh-home .jsh-phone-link:hover{text-decoration:underline;text-underline-offset:.2em}\n.jsh-home #faq .faq-answer,.jsh-home #visit .visit-info,.jsh-home .cta a{font-size:1rem}\n.jsh-home #faq .faq-question{font-size:1.12rem;text-align:left}\n.jsh-home :is(a,button):focus-visible{outline:3px solid #c38b4f;outline-offset:4px}\n@media(max-width:1024px){\n  .jsh-home .symptom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n  .jsh-home .philosophy .philosophy-grid{grid-template-columns:1fr;gap:2rem}\n  .jsh-home #hero .hero-content{min-height:29rem}\n  .jsh-home #hero .hero-copy{max-width:76%}\n  .jsh-home #hero .hero-copy h1{font-size:4.45vw}\n  .jsh-home #hero .hero-copy p{max-width:min(88%,31rem)}\n}\n@media(max-width:740px){\n  .jsh-home #hero .hero-bg:before{content:\"\";position:absolute;inset:0;background-image:inherit;background-size:cover;background-position:91% 42%;background-repeat:no-repeat}\n  .jsh-home #hero .hero-content{align-items:flex-end;padding:8.6rem 0 2.75rem;min-height:clamp(31rem,72svh,37rem)}\n  .jsh-home #hero .hero-bg:after{background:linear-gradient(180deg,#112f2400 10%,#0f2a20ab 42%,#0e2c23e8 95%)}\n  .jsh-home #hero .hero-copy,.jsh-home #hero .hero-copy p{width:100%;max-width:100%}\n  .jsh-home #hero .eyebrow{font-size:.94rem;letter-spacing:0}\n  .jsh-home #hero .hero-copy h1{font-size:clamp(1.32rem,6.66vw,2.38rem);line-height:1.45;margin:.8rem 0 1rem}\n  .jsh-home #hero .hero-copy p{font-size:1rem!important;line-height:1.72!important}\n  .jsh-home .hero-buttons{margin-top:1.55rem}\n  .jsh-home .hero-btn,.jsh-home .jsh-first-actions .hero-btn{font-size:.96rem;padding:.68rem .5rem;flex:1 1 auto;min-height:3.15rem}\n  .jsh-home .symptom-grid{gap:.63rem}\n  .jsh-home .symptom-card{padding:1rem .78rem;min-height:9.8rem}\n  .jsh-home .symptom-card strong{font-size:1.035rem}\n  .jsh-home .symptom-card span{font-size:.86rem}\n  .jsh-home .symptom-card small{font-size:.9rem}\n  .jsh-home .symptoms .section-desc{font-size:1rem}\n  .jsh-home .symptoms .section-title{font-size:clamp(1.5rem,6.35vw,1.9rem);margin-top:0}\n  .jsh-home .philosophy-points{grid-template-columns:1fr}\n  .jsh-home :is(.symptoms,.philosophy,#faq,#visit){scroll-margin-top:4rem}\n  .jsh-home .header-top{gap:.35rem}\n  .jsh-home .header-book{display:inline-flex;font-size:.91rem;padding:.48rem .6rem;white-space:nowrap}\n  .jsh-home .header-actions{gap:.5rem}\n  .jsh-home .header .static-brand-logo{width:min(46vw,12rem)!important;height:auto!important}\n}\n@media(max-width:360px){.jsh-home .symptom-grid{grid-template-columns:1fr}.jsh-home .symptom-card{min-height:0}.jsh-home #hero .eyebrow{font-size:.86rem}.jsh-home .header-book{font-size:.86rem;padding-inline:.4rem}.jsh-home .header .static-brand-logo{width:40vw!important}.jsh-home .header-actions{gap:.3rem}}\n";
+    document.head.appendChild(css);
+  }
+  document.body.classList.add('jsh-home');
+  text(hero,'.eyebrow',/^JESEHYUNKOREANMEDICINE$/i,'청주 제세현한의원  |  통증 · 소화기 · 갱년기');
+  text(hero,'h1',/^대표원장이직접진료합니다[.]?$/,'반복되는 통증과 몸의 불편,\n어떤 순간이 가장 힘드신가요?');
+  text(hero,'p',/^(증상만듣고치료하지않습니다[.]|현재몸의상태와필요한검사결과를함께확인하고)/,'오래 앉으면 허리가 아프고, 식후엔 속이 답답하신가요? 밤마다 열이 올라 잠을 설치시나요? 일하고 먹고 자는 시간이 편안해지도록 필요한 치료와 관리를 함께 정합니다.');
+  const main=hero.querySelector('a.primary');
+  if(main && (main.getAttribute('href')==='#doctor' || main.textContent.trim()==='의료진 소개' || /예약/.test(main.textContent)))setBookingButton(main);
+  const symptoms=document.querySelector('#symptoms .symptom-grid');
+  if(symptoms){
+    const add=(slug,name,headline,subjects)=>{
+      if(symptoms.querySelector('a[href="/'+slug+'/"]'))return;
+      const el=document.createElement('a');
+      el.className='symptom-card';
+      el.href='/'+slug+'/';
+      el.innerHTML='<strong>'+headline+'</strong><span>'+subjects+'</span><small>'+name+' →</small>';
+      symptoms.appendChild(el);
+    };
+    if(document.querySelector('[data-dynamic-nav] a[href="/menopause/"]')) add('menopause','갱년기 진료','얼굴이 달아오르고<br>밤에 자주 깨요','열감 · 식은땀 · 피로 · 수면 변화');
+    if(document.querySelector('[data-dynamic-nav] a[href="/immunity/"]')) add('immunity','녹용 · 면역','기운이 떨어지고<br>쉽게 지쳐요','기력 저하 · 피로 · 한약 상담');
+    // Leave the original editor's card order in the DOM. Use CSS for visual order.
+    const links=['pain','damjeok','menopause','autonomic','bopye','diet','immunity','vascular'];
+    links.forEach((slug,index)=>{
+      const el=symptoms.querySelector('a[href="/'+slug+'/"]');
+      if(el){
+        el.style.order=index;
+        el.removeAttribute('aria-label');
+      }
+    });
+    text(symptoms,'[href$="/autonomic/"] strong',/^얼굴은뜨겁고손발은차가워요$/,'가슴이 두근거리고\n잠들기 어려워요');
+    text(symptoms,'[href$="/diet/"] strong',/^살이잘빠지지않고자꾸다시쪄요$/,'체중을 줄여도\n다시 늘어 걱정돼요');
+  }
+  const plan=document.querySelector('.philosophy');
+  if(plan){
+    plan.id='first-visit';
+    text(plan,'.eyebrow',/^OURAPPROACH$/,'처음 오시는 분께');
+    text(plan,'h2',/^한가지증상보다몸전체의상태를봅니다[.]?$/,'처음 오시면\n이렇게 진료합니다.');
+    text(plan,'.philosophy-copy',/^증상만반복해서/,'어디부터 설명해야 할지 막막하셔도 괜찮습니다. 하루 중 가장 힘든 순간부터 말씀해 주세요.');
+    const steps=[
+      ['01 · 내원','네이버 예약에서 방문 날짜와 시간을 선택해 주세요. 복용약 목록과 검사 결과가 있다면 가져오세요.'],
+      ['02 · 진료','원장이 증상과 생활을 듣고 진찰합니다. 필요한 검사와 치료 방법을 설명합니다.'],
+      ['03 · 관리','함께 정한 목표에 맞춰 다음 진료에서 일상의 변화를 확인하고 계획을 조정합니다.']
+    ];
+    plan.querySelectorAll('.philosophy-point').forEach((step,i)=>{
+      if(!steps[i])return;
+      text(step,'strong',/^0[123]·(확인|분석|치료)$/,steps[i][0]);
+      text(step,'p',/^(현재의증상과생활|필요한검사와진찰|현재상태에맞는치료|전화로방문일정을정합니다)/,steps[i][1]);
+    });
+    const title=plan.querySelector('h2');
+    if(title&&!plan.querySelector('.jsh-first-actions')){
+      title.insertAdjacentHTML('afterend','<div class="jsh-first-actions"><a class="hero-btn primary"></a><a class="hero-btn outline" href="#faq">자주 묻는 질문</a><a class="jsh-doc" href="/doctor.html">의료진 소개 →</a></div>');
+    }
+    setBookingButton(plan.querySelector('.jsh-first-actions a.primary'));
+  }
+  const visit=document.querySelector('#visit');
+  if(visit && !visit.querySelector('.jsh-phone-link')){
+    const number=visit.querySelector('#mainVisitPhone');
+    if(number&&!number.closest('a') && number.textContent.replace(/\D/g,'')==='0432211275'){
+      const phone=document.createElement('a');
+      phone.className='jsh-phone-link';
+      phone.href='tel:0432211275';
+      number.before(phone);
+      phone.appendChild(number);
+    }
+  }
+  const bottom=document.querySelector('main .cta');
+  if(bottom){
+    text(bottom,'h2',/^(현재증상에맞는진료가궁금하신가요|첫방문전,궁금한점을)/,'방문 가능한 날짜와 시간을 확인해 보세요.');
+    text(bottom,'p',/^(예약후현재불편한증상을알려주세요|진료문의와방문일정안내)/,'진료 전화 문의  ·  043-221-1275');
+    setBookingButton(bottom.querySelector('.cta-inner > a'));
+  }
+  const contact=document.querySelector('footer .footer-grid > div:nth-child(2)');
+  if(contact&&!contact.querySelector('a')){
+    const source=Array.from(contact.childNodes).find(n=>n.nodeType===3&&n.textContent.includes('네이버 예약'));
+    if(source){
+      const [prefix,suffix]=source.textContent.split('네이버 예약');
+      const link=document.createElement('a');
+      setBookingButton(link,true);
+      source.replaceWith(prefix,link,suffix);
+    }
+  }
+  text(document,'[data-post-id="02fc074c-2ea1-4a9e-9c00-503d21b4140e"] h3',/골든타임/,'갱년기 증상, 언제부터 진료를 고려하면 좋을까요?');
+  text(document,'[data-post-id="fc472437-9b9f-4c8c-89c4-7f202d621567"] h3',/검사로데이터/,'체열진단과 자율신경 검사에서는 무엇을 살펴볼까요?');
+}
+
   async function bootHome(){
+    patientHome();
     watchUnexpectedMainBrandArtifacts();
     removeDuplicateStaticLogos();
     await Promise.all([
@@ -1559,6 +1690,7 @@
 
     // Apply general overrides first.
     await applyHomeOverrides();
+    patientHome();
 
     // v3.14.5: doctor / clinic image positions use fixed setting keys,
     // so this MUST be the final image-position writer.
