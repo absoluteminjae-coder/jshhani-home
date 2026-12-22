@@ -1537,16 +1537,22 @@
 
 // Keep one booking destination. Do not send clinic page paths as referrers.
 const bookingUrl="https://m.booking.naver.com/booking/13/bizes/1053335";
-function setBookingButton(link,heading=false) {
+function setBookingDestination(link) {
   if(!link)return;
   link.href=bookingUrl;
-  link.target='_blank';
-  link.rel='noopener noreferrer';
-  link.title='네이버 예약 페이지 열기 (새 창)';
+  link.target='_self';
+  link.rel='noreferrer';
+  link.title='네이버 예약 페이지로 이동';
+}
+function setBookingButton(link,heading=false) {
+  if(!link)return;
+  setBookingDestination(link);
   link.textContent=heading?'네이버 예약':'네이버 예약하기';
   link.removeAttribute('aria-label');
 }
 function bookingHeader() {
+  // Keep saved article links in the current tab, preserving their icon and label.
+  for(const link of document.querySelectorAll('a[href="'+bookingUrl+'"]'))setBookingDestination(link);
   setBookingButton(document.querySelector('.header-actions a.header-btn.primary'),true);
 }
 // Also handle a previously pasted representative article without replacing CMS edits.
